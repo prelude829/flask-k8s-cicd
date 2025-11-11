@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      imagePullSecrets:
+        # K8s가 GitLab 프라이빗 레지스트리에 로그인할 때 사용할 Secret 이름
+        - name: gitlab-regcred
+      containers:
+        - name: flask-app
+          # 이 주소는 나중에 CI/CD가 자동으로 빌드한 이미지 주소로 교체될 것입니다.
+          image: 192.168.1.15:5050/root/flask-app:initial
+          ports:
+            - containerPort: 5000
